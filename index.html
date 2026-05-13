@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Modern</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+
+        *{
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        html{
+            scroll-behavior: smooth;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar-brand,
+        .nav-link{
+            color: white !important;
+        }
+
+        .nav-link:hover{
+            color: #38bdf8 !important;
+        }
+
+        /* HERO */
+        .hero{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before{
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #2563eb;
+            filter: blur(150px);
+            opacity: 0.3;
+            top: -100px;
+            left: -100px;
+        }
+
+        .hero::after{
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #9333ea;
+            filter: blur(150px);
+            opacity: 0.3;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .glass-box{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .hero-img{
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 4px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-custom{
+            background: linear-gradient(135deg,#38bdf8,#2563eb);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover{
+            transform: translateY(-5px);
+        }
+
+        section{
+            padding: 100px 0;
+        }
+
+        .section-title{
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle{
+            color: #cbd5e1;
+            margin-bottom: 50px;
+        }
+
+        /* ABOUT */
+        .skill-card{
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .skill-card:hover{
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .skill-card i{
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #38bdf8;
+        }
+
+        /* PORTFOLIO */
+        .portfolio-card{
+            background: rgba(255,255,255,0.08);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .portfolio-card:hover{
+            transform: scale(1.03);
+        }
+
+        .portfolio-card img{
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .portfolio-content{
+            padding: 25px;
+        }
+
+        /* TABLE */
+        .table{
+            color: white;
+        }
+
+        .table thead{
+            background: rgba(255,255,255,0.1);
+        }
+
+        .table tbody tr:hover{
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* CONTACT */
+        .form-control{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 15px;
+            padding: 14px;
+        }
+
+        .form-control::placeholder{
+            color: #cbd5e1;
+        }
+
+        .form-control:focus{
+            background: rgba(255,255,255,0.1);
+            color: white;
+            box-shadow: none;
+            border-color: #38bdf8;
+        }
+
+        footer{
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #cbd5e1;
+        }
+
+        @media(max-width:768px){
+
+            .hero{
+                text-align: center;
+                padding-top: 120px;
+            }
+
+            .hero-img{
+                margin-top: 40px;
+            }
+        }
+
+
+    /* FOTO PROFIL */
+    .hero-img{
+        width: 280px;
+        height: 280px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid #38bdf8;
+        box-shadow: 0 0 30px rgba(56,189,248,0.6);
+        transition: 0.4s;
+    }
+
+    .hero-img:hover{
+        transform: scale(1.05);
+    }
+
+    /* TODO LIST */
+    #taskList li{
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: white;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    /* WEATHER RESULT */
+    #weatherResult{
+        background: rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 20px;
+    }
+
+</style>    
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-stars"></i> MyProfile
+            </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#apps">portofolio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tabel">Tabel</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+
+            <div class="glass-box">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-7">
+
+                        <h1 class="display-3 fw-bold mb-3">
+                            Halo, Saya Dimas Rayyan Iftitah
+                        </h1>
+
+                        <p class="lead text-light mb-4">
+                            Mahasiswa Sistem Komputer yang fokus pada pengembangan website,
+                            UI/UX design, dan teknologi digital modern.
+                        </p>
+
+                        <a href="#tentang" class="btn btn-custom">
+                            Jelajahi Profil
+                        </a>
+
+                    </div>
+
+                    <div class="col-lg-5 text-center">
+                        <img src="gambar.jpeg" class="hero-img" alt="profil">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tentang">
+        <div class="container">
+
+            <div class="text-center">
+                <h2 class="section-title">Tentang Saya</h2>
+                <p class="section-subtitle">
+                    Informasi singkat tentang diri dan kemampuan saya
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <i class="bi bi-code-slash"></i>
+                        <h4>Web Development</h4>
+                        <p>
+                            Membangun website modern menggunakan HTML, CSS,
+                            Bootstrap, dan JavaScript.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <i class="bi bi-palette"></i>
+                        <h4>UI/UX Design</h4>
+                        <p>
+                            Mendesain tampilan antarmuka yang menarik dan mudah digunakan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="skill-card">
+                        <i class="bi bi-cpu"></i>
+                        <h4>Technology</h4>
+                        <p>
+                            Memahami perkembangan teknologi digital dan sistem informasi.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+<!-- PROJECT APPS -->
+<section id="apps">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">Mini Projects</h2>
+
+            <p class="section-subtitle">
+                Calculator, Todo List, dan Weather App
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- CALCULATOR -->
+            <div class="col-lg-4">
+
+                <div class="glass-box h-100">
+
+                    <h3 class="mb-4 text-center">
+                        <i class="bi bi-calculator"></i>
+                        Calculator
+                    </h3>
+
+                    <input type="text"
+                    id="display"
+                    class="form-control mb-3 text-end"
+                    readonly>
+
+                    <div class="row g-2">
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="clearDisplay()">C</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="deleteLast()">DEL</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('/')">/</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('*')">*</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('7')">7</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('8')">8</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('9')">9</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('-')">-</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('4')">4</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('5')">5</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('6')">6</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('+')">+</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('1')">1</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('2')">2</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('3')">3</button>
+                        </div>
+
+                        <div class="col-3">
+                            <button class="btn btn-custom w-100" onclick="calculate()">=</button>
+                        </div>
+
+                        <div class="col-6">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('0')">0</button>
+                        </div>
+
+                        <div class="col-6">
+                            <button class="btn btn-custom w-100" onclick="addDisplay('.')">.</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TODO LIST -->
+            <div class="col-lg-4">
+
+                <div class="glass-box h-100">
+
+                    <h3 class="mb-4 text-center">
+                        <i class="bi bi-list-task"></i>
+                        Todo List
+                    </h3>
+
+                    <div class="d-flex gap-2 mb-3">
+
+                        <input type="text"
+                        id="taskInput"
+                        class="form-control"
+                        placeholder="Tambah tugas">
+
+                        <button class="btn btn-custom"
+                        onclick="addTask()">
+                            Tambah
+                        </button>
+
+                    </div>
+
+                    <ul id="taskList"
+                    class="list-group"></ul>
+
+                </div>
+
+            </div>
+
+            <!-- WEATHER -->
+            <div class="col-lg-4">
+
+                <div class="glass-box h-100">
+
+                    <h3 class="mb-4 text-center">
+                        <i class="bi bi-cloud-sun"></i>
+                        Weather App
+                    </h3>
+
+                    <div class="d-flex gap-2 mb-3">
+
+                        <input type="text"
+                        id="city"
+                        class="form-control"
+                        placeholder="Masukkan kota">
+
+                        <button class="btn btn-custom"
+                        onclick="getWeather()">
+                            Cari
+                        </button>
+
+                    </div>
+
+                    <div id="weatherResult"
+                    class="text-center mt-4"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- TABLE -->
+    <section id="tabel">
+        <div class="container">
+
+            <div class="glass-box">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Mata Kuliah Semester Ini</h2>
+                    <p class="section-subtitle">
+                        Daftar mata kuliah yang sedang saya ambil pada semester ini
+                    </p>
+                </div>
+
+                <!-- INFO CARD -->
+                <div class="row g-4 mb-5">
+
+                    <div class="col-md-4">
+                        <div class="skill-card">
+                            <i class="bi bi-book-half"></i>
+                            <h3>7</h3>
+                            <p>Total Mata Kuliah</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="skill-card">
+                            <i class="bi bi-journal-code"></i>
+                            <h3>21</h3>
+                            <p>Total SKS</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="skill-card">
+                            <i class="bi bi-mortarboard"></i>
+                            <h3>Sistem Komputer</h3>
+                            <p>Program Studi</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Kode MK</th>
+                                <th>Mata Kuliah</th>
+                                <th>SKS</th>
+                                <th>Dosen</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>IF101</td>
+                                <td>Sistem Operasi</td>
+                                <td>2</td>
+                                <td>Hendry, S.Kom., M.Kom.</td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>IF102</td>
+                                <td>Pengantar Internet Of Things</td>
+                                <td>2</td>
+                                <td>Ruly Dwi Arista, S.Kom., M.Kom.</td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>IF103</td>
+                                <td>Aljabar Linier Dan Matriks</td>
+                                <td>3</td>
+                                <td>Hanna Willa Dhany, S.Kom., M.Kom.</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>IF104</td>
+                                <td>Perancangan Sistem Digital</td>
+                                <td>4</td>
+                                <td>Dr Afif Badawi, S.T., M.Kom.</td>
+                            </tr>
+                        
+                            <tr>
+                                <td>5</td>
+                                <td>IF105</td>
+                                <td>Pemrograman Web</td>
+                                <td>4</td>
+                                <td>Dr Afif Badawi, S.T., M.Kom.</td>
+                            </tr>
+
+                            </tr>
+                                <td>6</td>
+                                <td>IF106</td>
+                                <td>Metafisika Ketuhanan</td>
+                                <td>3</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>7</td>
+                                <td>IF107</td>
+                                <td>Pengantar Bisnis Dan Inovasi</td>
+                                <td>3</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+            
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontak">
+        <div class="container">
+
+            <div class="glass-box">
+
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Hubungi Saya</h2>
+                    <p class="section-subtitle">
+                        Silakan kirim pesan melalui form berikut
+                    </p>
+                </div>
+
+                <div class="row justify-content-center">
+
+                    <div class="col-lg-7">
+
+                        <form>
+
+                            <div class="mb-3">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" placeholder="Masukkan nama">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" placeholder="Masukkan email">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Pesan</label>
+                                <textarea class="form-control" rows="5" placeholder="Tulis pesan"></textarea>
+                            </div>
+
+                            <button class="btn btn-custom w-100">
+                                Kirim Pesan
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        
+        <div class="container">
+
+        <div class="social-icons">
+
+            <a href="a">
+                <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="a">
+                <i class="bi bi-github"></i>
+            </a>
+
+            <a href="a">
+                <i class="bi bi-linkedin"></i>
+            </a>
+
+        </div>
+
+        © 2026 Dimas Rayyan Iftitah | Dibuat menggunakan Bootstrap 5
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+   // calculator
+   // todo
+   // weather
+
+</script>
+
+<script src="script.js"></script>
+</body>
+
+</html>
